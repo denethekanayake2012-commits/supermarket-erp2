@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="container">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+    <h1>O & R Distributors</h1>
+    <div class="nav">
+        <a href="/manage_users">👥 Manage Users</a>
+        <a href="/add">➕ Add Product</a>
+        <a href="/pos">💳 POS Sale</a>
+        <a href="/dashboard">📊 Dashboard</a>
+        <a href="/sales">🧾 Sales History</a>
+        <a href="/change_user">🔑 Change User</a>
+        <a href="/logout">🚪 Logout</a>
+    </div>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Stock</th>
+            <th>Cost</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+        {% for p in products %}
+        <tr>
+            <td>{{ p[1] }}</td>
+            <td>{{ p[2] }}</td>
+            <td>{{ p[3] }}</td>
+            <td>{{ p[4] }}</td>
+            <td>
+                <a href="/pos">Sell</a> |
+                <a href="/update_stock/{{ p[0] }}">➕ Add Stock</a> |
+                <a href="/delete/{{ p[0] }}" style="color:red;">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>

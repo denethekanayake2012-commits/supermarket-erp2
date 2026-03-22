@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="container">
+    <h1>POS Sale</h1>
+    <form method="POST">
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Stock</th>
+                <th>Price</th>
+                <th>Quantity</th>
+            </tr>
+            {% for p in products %}
+            <tr>
+                <td>{{ p[1] }}</td>
+                <td>{{ p[2] }}</td>
+                <td>Rs {{ p[4] }}</td>
+                <td><input type="number" name="qty_{{ p[0] }}" min="0" max="{{ p[2] }}"></td>
+            </tr>
+            {% endfor %}
+        </table>
+        <button>Complete Sale & Generate Invoice</button>
+    </form>
+</div>

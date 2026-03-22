@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="container">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+    <h1>Change Username / Password</h1>
+
+    <form method="POST">
+        <input name="username" placeholder="New Username">
+        <input type="password" name="password" placeholder="New Password">
+        <button>Update User</button>
+    </form>
+
+    <div class="nav">
+        <a href="/">⬅ Back</a>
+        <a href="/pos">💳 POS Sale</a>
+    </div>
+</div>

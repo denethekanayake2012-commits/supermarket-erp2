@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+    <h1>Login</h1>
+
+    <div style="text-align:center; margin-bottom:20px;">
+        <button onclick="showAdminLogin()">👑 Admin</button>
+        <button onclick="showCustomerLogin()">🛒 Customer</button>
+    </div>
+
+    <!-- Admin Login -->
+    <form method="POST" id="adminForm" style="display:none;">
+        <input name="username" placeholder="Admin Username">
+        <input type="password" name="password" placeholder="Admin Password">
+        <button>Login</button>
+    </form>
+
+    <!-- Customer Name -->
+    <form method="POST" action="/shop_cart" id="customerForm" style="display:none;">
+        <input name="customer_name" placeholder="Enter Your Name" required>
+        <button>Enter Shop</button>
+    </form>
+</div>
+
+<script>
+    function showAdminLogin() {
+        document.getElementById('adminForm').style.display = 'block';
+        document.getElementById('customerForm').style.display = 'none';
+    }
+    function showCustomerLogin() {
+        document.getElementById('customerForm').style.display = 'block';
+        document.getElementById('adminForm').style.display = 'none';
+    }
+</script>

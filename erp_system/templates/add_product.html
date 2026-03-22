@@ -1,0 +1,11 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="container">
+    <h1>Add Product</h1>
+    <form method="POST">
+        <input name="name" placeholder="Product Name">
+        <input type="number" name="quantity" placeholder="Quantity">
+        <input type="number" name="cost" placeholder="Cost">
+        <input type="number" name="price" placeholder="Price">
+        <button>Add Product</button>
+    </form>
+</div>

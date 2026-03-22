@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="container">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+    <h1>Dashboard</h1>
+
+    <h2>💰 Total Sales: Rs {{ total_sales }}</h2>
+    <h2>🔥 Total Profit: Rs {{ total_profit }}</h2>
+    <h2>📦 Total Orders: {{ total_orders }}</h2>
+
+    <div class="nav">
+        <a href="/">⬅ Back</a>
+        <a href="/pos">💳 POS Sale</a>
+    </div>
+</div>

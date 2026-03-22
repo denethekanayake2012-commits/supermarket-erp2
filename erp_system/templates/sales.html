@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="container">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+    <h1>Sales History</h1>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Cost</th>
+            <th>Price</th>
+            <th>Profit</th>
+            <th>Date</th>
+        </tr>
+        {% for s in sales %}
+        <tr>
+            <td>{{ s[1] }}</td>
+            <td>{{ s[2] }}</td>
+            <td>Rs {{ s[3] }}</td>
+            <td>Rs {{ s[4] }}</td>
+            <td>Rs {{ s[5] }}</td>
+            <td>{{ s[6] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="nav">
+        <a href="/">⬅ Back</a>
+        <a href="/pos">💳 POS Sale</a>
+    </div>
+</div>

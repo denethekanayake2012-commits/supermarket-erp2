@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="container">
+    <h1>🛒 O & R Distributors Shop</h1>
+    <form method="POST">
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Available</th>
+                <th>Quantity</th>
+            </tr>
+            {% for p in products %}
+            <tr>
+                <td>{{ p[1] }}</td>
+                <td>Rs {{ p[4] }}</td>
+                <td>{{ p[2] }}</td>
+                <td><input type="number" name="qty_{{ p[0] }}" min="0" max="{{ p[2] }}"></td>
+            </tr>
+            {% endfor %}
+        </table>
+        <button>Checkout</button>
+    </form>
+    <div class="nav">
+        <a href="/">⬅ Back to Main</a>
+    </div>
+</div>

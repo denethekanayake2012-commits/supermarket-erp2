@@ -1,0 +1,29 @@
+<div class="container">
+    <h1>🧾 Invoice</h1>
+    <p>Customer: {{ customer_name }}</p>
+    <p>Date: {{ date }}</p>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Profit</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item[0] }}</td>
+            <td>{{ item[1] }}</td>
+            <td>Rs {{ item[3]*item[1] }}</td>
+            <td>Rs {{ (item[3]-item[2])*item[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Total Price: Rs {{ total_price }}</h2>
+    <h2>Total Profit: Rs {{ total_profit }}</h2>
+
+    <div class="nav">
+        <a href="/shop_cart">⬅ Back to Shop</a>
+    </div>
+</div>
